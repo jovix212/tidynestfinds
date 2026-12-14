@@ -2,7 +2,7 @@
   "amazon_tracking_id": "tidynest2000-20",
   "site_base_url": "https://jovix212.github.io/tidynestfinds",
   "pinterest_verify_meta": "",
-  "start_date": "2026-12-16",
+  "start_date": "2026-12-14",
   "post_times_utc": [
     "01:00",
     "02:30",
@@ -31,5 +31,6 @@
       "pins_per_day": 12
     }
   ],
-  "pin_subdir": ""
+  "pin_subdir": "canva",
+  "not_before_utc": ""
 }
