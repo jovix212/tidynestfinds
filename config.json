@@ -3,10 +3,33 @@
   "site_base_url": "https://jovix212.github.io/tidynestfinds",
   "pinterest_verify_meta": "",
   "start_date": "2026-12-16",
-  "post_times_utc": ["01:00", "02:30", "13:00", "17:00", "23:00", "00:15", "03:30", "15:00", "19:00", "21:00", "04:30", "11:00"],
+  "post_times_utc": [
+    "01:00",
+    "02:30",
+    "13:00",
+    "17:00",
+    "23:00",
+    "00:15",
+    "03:30",
+    "15:00",
+    "19:00",
+    "21:00",
+    "04:30",
+    "11:00"
+  ],
   "ramp": [
-    {"until_day": 7, "pins_per_day": 5},
-    {"until_day": 14, "pins_per_day": 8},
-    {"until_day": 9999, "pins_per_day": 12}
-  ]
+    {
+      "until_day": 7,
+      "pins_per_day": 5
+    },
+    {
+      "until_day": 14,
+      "pins_per_day": 8
+    },
+    {
+      "until_day": 9999,
+      "pins_per_day": 12
+    }
+  ],
+  "pin_subdir": ""
 }

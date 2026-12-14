@@ -13,7 +13,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "config.json")))
 DATA = json.load(open(os.path.join(ROOT, "data", "guides.json")))
 SITE, OUT = ROOT, os.path.join(ROOT, "out")
-PIN_DIR = os.path.join(SITE, "pins")
+PIN_SUB = CFG.get("pin_subdir", "").strip("/")
+PIN_DIR = os.path.join(SITE, "pins", PIN_SUB) if PIN_SUB else os.path.join(SITE, "pins")
+PIN_URL = f"{CFG['site_base_url'].rstrip('/')}/pins/" + (PIN_SUB + "/" if PIN_SUB else "")
 for d in (SITE, OUT, PIN_DIR, os.path.join(SITE, "guides")):
     os.makedirs(d, exist_ok=True)
 
@@ -145,7 +147,7 @@ def write_csv(pins):
             w = csv.writer(fh)
             w.writerow(["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"])
             for p in pins[b:b+200]:
-                w.writerow([p["title"], f"{BASE}/pins/{p['img']}", p["board"], "", p["desc"], p["link"], p["date"], p["kw"]])
+                w.writerow([p["title"], PIN_URL + p["img"], p["board"], "", p["desc"], p["link"], p["date"], p["kw"]])
 
 if __name__ == "__main__":
     build_site(); pins = schedule(build_pins()); write_csv(pins)
