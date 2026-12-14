@@ -133,11 +133,14 @@ def build_pins():
 def schedule(pins):
     start = dt.date.fromisoformat(CFG["start_date"]); slots_utc = CFG["post_times_utc"]
     out, day, i = [], 0, 0
+    nb = CFG.get("not_before_utc", "")  # e.g. "2026-12-14T06:00:00"
     while i < len(pins):
         n = next(r["pins_per_day"] for r in CFG["ramp"] if day < r["until_day"])
-        for s in slots_utc[:n]:
+        for s in sorted(slots_utc[:n]):
             if i >= len(pins): break
-            pins[i]["date"] = f"{start + dt.timedelta(days=day)}T{s}:00"; out.append(pins[i]); i += 1
+            when = f"{start + dt.timedelta(days=day)}T{s}:00"
+            if nb and when < nb: continue  # slot already past / too soon
+            pins[i]["date"] = when; out.append(pins[i]); i += 1
         day += 1
     return out
 
