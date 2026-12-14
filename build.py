@@ -52,6 +52,8 @@ def fit_headline(draw, text, width, max_lines=4):
     return f, ls, size
 
 def make_pin(path, headline, items, kicker, pal):
+    if os.path.exists(path) and CFG.get("keep_existing_images", True):
+        return  # image supplied externally (e.g. Canva) or already built
     bg, card, acc, tx, mu = pal
     W, H = 1000, 1500
     im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
