@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Tidy Nest Finds - Pinterest content engine.
+
+Reads data/guides.json + config.json, then writes:
+  site/            static website (guide pages with affiliate links, privacy page, pin images)
+  out/pins_*.csv   Pinterest bulk-upload files (max 200 pins each), already scheduled
+Run:  python3 build.py
+"""
+import csv, datetime as dt, html, json, os, random, textwrap, urllib.parse
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(ROOT, "config.json")))
+DATA = json.load(open(os.path.join(ROOT, "data", "guides.json")))
+SITE, OUT = os.path.join(ROOT, "docs"), os.path.join(ROOT, "out")
+PIN_DIR = os.path.join(SITE, "pins")
+for d in (SITE, OUT, PIN_DIR, os.path.join(SITE, "guides")):
+    os.makedirs(d, exist_ok=True)
+
+BRAND = DATA["brand"]
+BASE = CFG["site_base_url"].rstrip("/")
+TAG = CFG["amazon_tracking_id"]
+DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
+
+def amazon_link(q):
+    return "https://www.amazon.com/s?" + urllib.parse.urlencode({"k": q, "tag": TAG})
+
+# ---------- pin images ----------
+F = "/usr/share/fonts/opentype/inter/"
+def font(w, s): return ImageFont.truetype(F + {"b": "Inter-Bold.otf", "x": "InterDisplay-Bold.otf", "m": "InterDisplay-Medium.otf", "r": "Inter-Regular.otf"}[w], s)
+
+PALETTES = [  # bg, card, accent, text, muted
+    ("#F3EDE4", "#FFFFFF", "#C8693B", "#2B2622", "#7A6F66"),
+    ("#E6EEE9", "#FFFFFF", "#3F7A5E", "#1F2A24", "#5F6E66"),
+    ("#EDE9F3", "#FFFFFF", "#6A4FA3", "#231F2B", "#6C6577"),
+    ("#E8EEF4", "#FFFFFF", "#2F6690", "#1C2833", "#5E6B78"),
+    ("#F6E9E9", "#FFFFFF", "#B04A5A", "#2E2023", "#7B6266"),
+]
+
+def wrap(draw, text, fnt, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=fnt) <= width: cur = t
+        else: lines.append(cur); cur = w
+    lines.append(cur); return lines
+
+def fit_headline(draw, text, width, max_lines=4):
+    for size in range(104, 50, -4):
+        f = font("x", size); ls = wrap(draw, text, f, width)
+        if len(ls) <= max_lines: return f, ls, size
+    return f, ls, size
+
+def make_pin(path, headline, items, kicker, pal):
+    bg, card, acc, tx, mu = pal
+    W, H = 1000, 1500
+    im = Image.new("RGB", (W, H), bg); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((60, 60, W - 60, H - 60), 36, fill=card)
+    x, y, inner = 120, 130, W - 240
+    d.text((x, y), kicker.upper(), font=font("b", 30), fill=acc); y += 70
+    f, ls, size = fit_headline(d, headline, inner)
+    for l in ls: d.text((x, y), l, font=f, fill=tx); y += int(size * 1.12)
+    y += 30; d.rectangle((x, y, x + 120, y + 8), fill=acc); y += 60
+    fi = font("m", 40)
+    for i, it in enumerate(items[:5], 1):
+        d.ellipse((x, y, x + 56, y + 56), fill=acc)
+        n = str(i); d.text((x + 28 - d.textlength(n, font=font("b", 30)) / 2, y + 10), n, font=font("b", 30), fill=card)
+        for j, l in enumerate(wrap(d, it, fi, inner - 90)[:2]):
+            d.text((x + 86, y + 4 + j * 50), l, font=fi, fill=tx)
+        y += 110 if len(wrap(d, it, fi, inner - 90)) > 1 else 84
+        if y > H - 330: break
+    d.rounded_rectangle((x, H - 280, W - 120, H - 180), 50, fill=acc)
+    cta = "See the full list"; fc = font("b", 40)
+    d.text(((W - d.textlength(cta, font=fc)) / 2, H - 255), cta, font=fc, fill=card)
+    d.text(((W - d.textlength(BRAND, font=font("m", 30))) / 2, H - 140), BRAND, font=font("m", 30), fill=mu)
+    im.save(path, "PNG", optimize=True)
+
+# ---------- website ----------
+CSS = """body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#2b2622;background:#faf7f2;line-height:1.6}
+a{color:#c8693b}.disc{font-size:14px;background:#fff3e8;padding:10px 14px;border-radius:8px}.p{background:#fff;border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px #0001}
+.btn{display:inline-block;background:#c8693b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}h1{line-height:1.2}footer{font-size:13px;color:#7a6f66;margin-top:40px}"""
+
+def page(title, body, desc=""):
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)} | {BRAND}</title><meta name="description" content="{html.escape(desc)}">{CFG.get('pinterest_verify_meta','')}
+<style>{CSS}</style></head><body><p><a href="{BASE}/">{BRAND}</a></p>{body}
+<footer>{DISCLOSURE} Prices change; check Amazon for the current price. <a href="{BASE}/privacy.html">Privacy</a></footer></body></html>"""
+
+def build_site():
+    idx = []
+    for g in DATA["guides"]:
+        parts = [f"<h1>{html.escape(g['title'])}</h1><p class='disc'>This page contains affiliate links. {DISCLOSURE}</p><p>{html.escape(g['intro'])}</p>"]
+        for i, p in enumerate(g["products"], 1):
+            parts.append(f"<div class='p' id='item{i}'><h2>{i}. {html.escape(p['name'])}</h2><p>{html.escape(p['why'])}</p>"
+                         f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p['query']))}'>See options on Amazon</a></div>")
+        open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"]))
+        idx.append(f"<li><a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a></li>")
+    open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><ul>{''.join(idx)}</ul>"))
+    open(os.path.join(SITE, "privacy.html"), "w").write(page("Privacy policy", f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information. Links to Amazon are affiliate links; Amazon may set cookies when you click them, under Amazon's own privacy policy. This site does not use its own tracking cookies. Our Pinterest integration only posts our own pins to our own account.</p>"))
+    open(os.path.join(SITE, ".nojekyll"), "w").write("")
+
+# ---------- pins + schedule ----------
+def build_pins():
+    rnd = random.Random(7); pins = []
+    for gi, g in enumerate(DATA["guides"]):
+        url = f"{BASE}/guides/{g['slug']}.html"; names = [p["name"] for p in g["products"]]
+        for hi, hook in enumerate(g["hooks"]):
+            fn = f"{g['slug']}-h{hi+1}.png"; pal = PALETTES[(gi + hi) % len(PALETTES)]
+            items = names[hi % 5:] + names[:hi % 5]
+            make_pin(os.path.join(PIN_DIR, fn), hook, items, "Small space ideas", pal)
+            desc = f"{g['intro']} Ideas include {', '.join(n.lower() for n in names[:3])} and more. (Affiliate links)"
+            pins.append(dict(group=gi, title=hook[:100], img=fn, board=g["board"], desc=desc[:500], link=url, kw=g["keywords"]))
+        for pi, p in enumerate(g["products"]):
+            fn = f"{g['slug']}-p{pi+1}.png"; pal = PALETTES[(gi + pi + 2) % len(PALETTES)]
+            low = p['price'].split('-')[0]; head = f"The {low} Fix for {g['problem']}: {p['name'].split('(')[0].strip().title()}"
+            make_pin(os.path.join(PIN_DIR, fn), head, [p["why"]] + [n for n in names if n != p["name"]][:2], "Budget find", pal)
+            desc = f"{p['why']} One of our favourite {g['board'].lower()} finds, around {p['price']}. (Affiliate link)"
+            pins.append(dict(group=gi, title=head[:100], img=fn, board=g["board"], desc=desc[:500], link=f"{url}#item{pi+1}", kw=g["keywords"]))
+    # interleave so the same guide never posts twice in a row
+    by = {}
+    for p in pins: by.setdefault(p["group"], []).append(p)
+    for v in by.values(): rnd.shuffle(v)
+    order = []
+    while any(by.values()):
+        for k in sorted(by):
+            if by[k]: order.append(by[k].pop())
+    return order
+
+def schedule(pins):
+    start = dt.date.fromisoformat(CFG["start_date"]); slots_utc = CFG["post_times_utc"]
+    out, day, i = [], 0, 0
+    while i < len(pins):
+        n = next(r["pins_per_day"] for r in CFG["ramp"] if day < r["until_day"])
+        for s in slots_utc[:n]:
+            if i >= len(pins): break
+            pins[i]["date"] = f"{start + dt.timedelta(days=day)}T{s}:00"; out.append(pins[i]); i += 1
+        day += 1
+    return out
+
+def write_csv(pins):
+    for b in range(0, len(pins), 200):
+        with open(os.path.join(OUT, f"pins_{b//200+1}.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"])
+            for p in pins[b:b+200]:
+                w.writerow([p["title"], f"{BASE}/pins/{p['img']}", p["board"], "", p["desc"], p["link"], p["date"], p["kw"]])
+
+if __name__ == "__main__":
+    build_site(); pins = schedule(build_pins()); write_csv(pins)
+    print(f"{len(pins)} pins, first {pins[0]['date']}, last {pins[-1]['date']}")
