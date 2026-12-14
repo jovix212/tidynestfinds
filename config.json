@@ -32,5 +32,6 @@
     }
   ],
   "pin_subdir": "canva",
-  "not_before_utc": ""
+  "not_before_utc": "",
+  "pinterest_sandbox": true
 }

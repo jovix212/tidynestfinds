@@ -1,0 +1,28 @@
+name: Post pins
+on:
+  schedule:
+    - cron: "7 * * * *"   # hourly
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: pinterest-token   # never refresh the rotating token twice at once
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish due pins
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+        run: |
+          if [ ! -f data/pinterest_token.enc ]; then echo "Not connected yet"; exit 0; fi
+          python3 scripts/pinterest.py post
+      - name: Save queue and token
+        if: always()
+        run: |
+          git config user.name "tidynest-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/queue.json data/pinterest_token.enc 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Pin queue update" && git pull --rebase -q && git push)

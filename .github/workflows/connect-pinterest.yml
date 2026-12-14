@@ -1,0 +1,25 @@
+name: Connect Pinterest
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "One-time code from the Connect Pinterest page"
+        required: true
+permissions:
+  contents: write
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hide the code in logs
+        run: echo "::add-mask::$(jq -r '.inputs.code' "$GITHUB_EVENT_PATH")"
+      - uses: actions/checkout@v4
+      - name: Exchange code for tokens
+        env:
+          PINTEREST_APP_ID: ${{ secrets.PINTEREST_APP_ID }}
+          PINTEREST_APP_SECRET: ${{ secrets.PINTEREST_APP_SECRET }}
+        run: python3 scripts/pinterest.py connect "$(jq -r '.inputs.code' "$GITHUB_EVENT_PATH")"
+      - name: Save encrypted token
+        run: |
+          git config user.name "tidynest-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/pinterest_token.enc && git commit -m "Connect Pinterest (encrypted token)" && git push
