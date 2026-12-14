@@ -6,8 +6,8 @@
 ## How it works
 1. `data/guides.json` holds 6 guides with 30 products (the shortlist) and 5 pin headlines each.
 2. `python3 build.py` makes:
-   - `docs/`: a small website with one guide page per topic. Each product has an Amazon link carrying our tracking ID, plus the affiliate disclosure and a privacy page.
-   - `docs/pins/`: 60 pin images (1000x1500).
+   - repo root (`index.html`, `guides/`, `privacy.html`): a small website with one guide page per topic. Each product has an Amazon link carrying our tracking ID, plus the affiliate disclosure and a privacy page.
+   - `pins/`: 60 pin images (1000x1500).
    - `out/pins_1.csv`: Pinterest's bulk-upload file, with every pin already scheduled.
 3. Pins link to our guide pages, and the guide pages link to Amazon. That's the setup Pinterest trusts most, and it means we never use Amazon's product photos (Amazon doesn't allow that).
 

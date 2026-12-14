@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(ROOT, "config.json")))
 DATA = json.load(open(os.path.join(ROOT, "data", "guides.json")))
-SITE, OUT = os.path.join(ROOT, "docs"), os.path.join(ROOT, "out")
+SITE, OUT = ROOT, os.path.join(ROOT, "out")
 PIN_DIR = os.path.join(SITE, "pins")
 for d in (SITE, OUT, PIN_DIR, os.path.join(SITE, "guides")):
     os.makedirs(d, exist_ok=True)
