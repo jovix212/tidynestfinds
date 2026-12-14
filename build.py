@@ -24,8 +24,10 @@ BASE = CFG["site_base_url"].rstrip("/")
 TAG = CFG["amazon_tracking_id"]
 DISCLOSURE = "As an Amazon Associate I earn from qualifying purchases."
 
-def amazon_link(q):
-    return "https://www.amazon.com/s?" + urllib.parse.urlencode({"k": q, "tag": TAG})
+def amazon_link(p):
+    if p.get("asin"):  # specific product, full URL with our tag
+        return f"https://www.amazon.com/dp/{p['asin']}?tag={TAG}"
+    return "https://www.amazon.com/s?" + urllib.parse.urlencode({"k": p["query"], "tag": TAG})
 
 # ---------- pin images ----------
 F = "/usr/share/fonts/opentype/inter/"
@@ -96,7 +98,7 @@ def build_site():
         parts = [f"<h1>{html.escape(g['title'])}</h1><p class='disc'>This page contains affiliate links. {DISCLOSURE}</p><p>{html.escape(g['intro'])}</p>"]
         for i, p in enumerate(g["products"], 1):
             parts.append(f"<div class='p' id='item{i}'><h2>{i}. {html.escape(p['name'])}</h2><p>{html.escape(p['why'])}</p>"
-                         f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p['query']))}'>See options on Amazon</a></div>")
+                         + (f"<p><strong>Our pick:</strong> {html.escape(p['pick'])}</p>" if p.get('pick') else "") + f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>Check price on Amazon</a></div>")
         open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"]))
         idx.append(f"<li><a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a></li>")
     open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><ul>{''.join(idx)}</ul>"))
