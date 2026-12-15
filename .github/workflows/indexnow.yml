@@ -1,0 +1,18 @@
+name: Ping search engines
+on:
+  push:
+    branches: [main]
+    paths: ["guides/**", "index.html", "sitemap.xml"]
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit URLs via IndexNow (Bing, Yandex and others)
+        run: |
+          sleep 60  # let GitHub Pages deploy first
+          KEY=$(jq -r .indexnow_key config.json)
+          URLS=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s .)
+          jq -n --arg k "$KEY" --argjson u "$URLS" '{host:"jovix212.github.io",key:$k,keyLocation:("https://jovix212.github.io/tidynestfinds/"+$k+".txt"),urlList:$u}' > body.json
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -H "Content-Type: application/json" -d @body.json https://api.indexnow.org/indexnow

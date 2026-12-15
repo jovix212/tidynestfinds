@@ -109,6 +109,11 @@ def build_site():
     open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><ul>{''.join(idx)}</ul>"))
     open(os.path.join(SITE, "privacy.html"), "w").write(page("Privacy policy", f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information. Links to Amazon are affiliate links; Amazon may set cookies when you click them, under Amazon's own privacy policy. This site does not use its own tracking cookies. Our Pinterest integration only posts our own pins to our own account.</p>"))
     open(os.path.join(SITE, ".nojekyll"), "w").write("")
+    urls = [f"{BASE}/"] + [f"{BASE}/guides/{g['slug']}.html" for g in DATA["guides"]]
+    today = dt.date.today().isoformat()
+    open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
+    open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 
 # ---------- pins + schedule ----------
 def build_pins():

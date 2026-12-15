@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jovix212.github.io/tidynestfinds/sitemap.xml
