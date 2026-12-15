@@ -2,7 +2,7 @@ name: Ping search engines
 on:
   push:
     branches: [main]
-    paths: ["guides/**", "index.html", "sitemap.xml"]
+    paths: ["guides/**", "articles/**", "index.html", "sitemap.xml"]
   workflow_dispatch: {}
 jobs:
   ping:

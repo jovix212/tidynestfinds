@@ -106,14 +106,40 @@ def build_site():
         open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"],
             url=f"{BASE}/guides/{g['slug']}.html", image=f"{PIN_URL}{g['slug']}-h1.png"))
         idx.append(f"<li><a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a></li>")
-    open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><ul>{''.join(idx)}</ul>"))
+    arts = build_articles()
+    aidx = "".join(f"<li><a href='{BASE}/articles/{a['slug']}.html'>{html.escape(a['title'])}</a></li>" for a in arts)
+    open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><h2>Shopping guides</h2><ul>{''.join(idx)}</ul><h2>How-to articles</h2><ul>{aidx}</ul>", "Small-space organizing ideas and budget home finds.", url=f"{BASE}/"))
     open(os.path.join(SITE, "privacy.html"), "w").write(page("Privacy policy", f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information. Links to Amazon are affiliate links; Amazon may set cookies when you click them, under Amazon's own privacy policy. This site does not use its own tracking cookies. Our Pinterest integration only posts our own pins to our own account.</p>"))
     open(os.path.join(SITE, ".nojekyll"), "w").write("")
-    urls = [f"{BASE}/"] + [f"{BASE}/guides/{g['slug']}.html" for g in DATA["guides"]]
+    urls = [f"{BASE}/"] + [f"{BASE}/guides/{g['slug']}.html" for g in DATA["guides"]] + [f"{BASE}/articles/{a['slug']}.html" for a in arts]
     today = dt.date.today().isoformat()
     open(os.path.join(SITE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>\n")
     open(os.path.join(SITE, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+
+
+# ---------- search articles (second traffic track) ----------
+def build_articles():
+    path = os.path.join(ROOT, "data", "articles.json")
+    if not os.path.exists(path): return []
+    arts = json.load(open(path))["articles"]; gmap = {g["slug"]: g for g in DATA["guides"]}
+    os.makedirs(os.path.join(SITE, "articles"), exist_ok=True)
+    for a in arts:
+        g = gmap[a["guide"]]; body = [f"<h1>{html.escape(a['title'])}</h1><p class='disc'>This article contains affiliate links. {DISCLOSURE}</p><p>{html.escape(a['intro'])}</p>"]
+        for sec in a["sections"]:
+            body.append(f"<h2>{html.escape(sec[0])}</h2><p>{html.escape(sec[1])}</p>")
+            for i in (sec[2] if len(sec) > 2 else []):
+                p = g["products"][i]
+                body.append(f"<div class='p'><strong>{html.escape(p.get('pick') or p['name'])}</strong>: {html.escape(p['why'])} "
+                            f"<a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>Check price on Amazon</a></div>")
+        body.append(f"<p>See all our picks in <a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a>.</p>")
+        if a.get("faq"):
+            body.append("<h2>FAQ</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(ans)}</p>" for q, ans in a["faq"]))
+            ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faq"]]}
+            body.append(f"<script type='application/ld+json'>{json.dumps(ld)}</script>")
+        url = f"{BASE}/articles/{a['slug']}.html"
+        open(os.path.join(SITE, "articles", a["slug"] + ".html"), "w").write(page(a["title"], "".join(body), a["description"], url=url, image=f"{PIN_URL}{g['slug']}-h1.png"))
+    return arts
 
 # ---------- pins + schedule ----------
 def build_pins():
