@@ -86,9 +86,13 @@ CSS = """body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:
 a{color:#c8693b}.disc{font-size:14px;background:#fff3e8;padding:10px 14px;border-radius:8px}.p{background:#fff;border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px #0001}
 .btn{display:inline-block;background:#c8693b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}h1{line-height:1.2}footer{font-size:13px;color:#7a6f66;margin-top:40px}"""
 
-def page(title, body, desc=""):
+def page(title, body, desc="", url="", image=""):
+    og = (f'<meta property="og:type" content="article"><meta property="og:site_name" content="{BRAND}">'
+          f'<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">'
+          + (f'<meta property="og:url" content="{url}"><link rel="canonical" href="{url}">' if url else "")
+          + (f'<meta property="og:image" content="{image}">' if image else ""))
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(title)} | {BRAND}</title><meta name="description" content="{html.escape(desc)}">{CFG.get('pinterest_verify_meta','')}
+<title>{html.escape(title)} | {BRAND}</title><meta name="description" content="{html.escape(desc)}">{og}{CFG.get('pinterest_verify_meta','')}
 <style>{CSS}</style></head><body><p><a href="{BASE}/">{BRAND}</a></p>{body}
 <footer>{DISCLOSURE} Prices change; check Amazon for the current price. <a href="{BASE}/privacy.html">Privacy</a></footer></body></html>"""
 
@@ -99,7 +103,8 @@ def build_site():
         for i, p in enumerate(g["products"], 1):
             parts.append(f"<div class='p' id='item{i}'><h2>{i}. {html.escape(p['name'])}</h2><p>{html.escape(p['why'])}</p>"
                          + (f"<p><strong>Our pick:</strong> {html.escape(p['pick'])}</p>" if p.get('pick') else "") + f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>Check price on Amazon</a></div>")
-        open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"]))
+        open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"],
+            url=f"{BASE}/guides/{g['slug']}.html", image=f"{PIN_URL}{g['slug']}-h1.png"))
         idx.append(f"<li><a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a></li>")
     open(os.path.join(SITE, "index.html"), "w").write(page("Small-space organizing ideas", f"<h1>{BRAND}</h1><p>Small-space organizing ideas and budget home finds.</p><ul>{''.join(idx)}</ul>"))
     open(os.path.join(SITE, "privacy.html"), "w").write(page("Privacy policy", f"<h1>Privacy policy</h1><p>{BRAND} does not collect personal information. Links to Amazon are affiliate links; Amazon may set cookies when you click them, under Amazon's own privacy policy. This site does not use its own tracking cookies. Our Pinterest integration only posts our own pins to our own account.</p>"))
