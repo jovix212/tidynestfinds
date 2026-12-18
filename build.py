@@ -84,7 +84,8 @@ def make_pin(path, headline, items, kicker, pal):
 # ---------- website ----------
 CSS = """body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#2b2622;background:#faf7f2;line-height:1.6}
 a{color:#c8693b}.disc{font-size:14px;background:#fff3e8;padding:10px 14px;border-radius:8px}.p{background:#fff;border-radius:14px;padding:18px 20px;margin:18px 0;box-shadow:0 1px 3px #0001}
-.btn{display:inline-block;background:#c8693b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}h1{line-height:1.2}footer{font-size:13px;color:#7a6f66;margin-top:40px}"""
+.btn{display:inline-block;background:#c8693b;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:600}h1{line-height:1.2}footer{font-size:13px;color:#7a6f66;margin-top:40px}
+.p:target{outline:3px solid #c8693b}.qp{background:#fff;border:2px solid #c8693b;border-radius:14px;padding:14px 18px;margin:18px 0}.qp h2{margin:0 0 8px;font-size:20px}.qp ol{margin:0;padding-left:20px}.qp li{margin:6px 0}.qp a{font-weight:700}.hero{width:100%;max-width:320px;border-radius:14px;display:block;margin:12px auto}.btn{font-size:17px;padding:12px 22px}"""
 
 def page(title, body, desc="", url="", image=""):
     og = (f'<meta property="og:type" content="article"><meta property="og:site_name" content="{BRAND}">'
@@ -96,13 +97,17 @@ def page(title, body, desc="", url="", image=""):
 <style>{CSS}</style></head><body><p><a href="{BASE}/">{BRAND}</a></p>{body}
 <footer>{DISCLOSURE} Prices change; check Amazon for the current price. <a href="{BASE}/privacy.html">Privacy</a></footer></body></html>"""
 
+def quick_picks(g, heading="Quick picks"):
+    items = "".join(f"<li>{html.escape(p.get('pick') or p['name'])} ({p['price']}): <a rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>See it on Amazon &rarr;</a></li>" for p in g["products"])
+    return f"<div class='qp'><h2>{heading}</h2><ol>{items}</ol></div>"
+
 def build_site():
     idx = []
     for g in DATA["guides"]:
-        parts = [f"<h1>{html.escape(g['title'])}</h1><p class='disc'>This page contains affiliate links. {DISCLOSURE}</p><p>{html.escape(g['intro'])}</p>"]
+        parts = [f"<h1>{html.escape(g['title'])}</h1><p class='disc'>This page contains affiliate links. {DISCLOSURE}</p><p>{html.escape(g['intro'])}</p>", quick_picks(g, "Quick picks (tap to see today's price)"), f"<img class='hero' src='{PIN_URL}{g['slug']}-h1.png' alt='{html.escape(g['title'])}' loading='lazy'>"]
         for i, p in enumerate(g["products"], 1):
             parts.append(f"<div class='p' id='item{i}'><h2>{i}. {html.escape(p['name'])}</h2><p>{html.escape(p['why'])}</p>"
-                         + (f"<p><strong>Our pick:</strong> {html.escape(p['pick'])}</p>" if p.get('pick') else "") + f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>Check price on Amazon</a></div>")
+                         + (f"<p><strong>Our pick:</strong> {html.escape(p['pick'])}</p>" if p.get('pick') else "") + f"<p>Typical price: {p['price']}</p><a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>See it on Amazon &rarr;</a></div>")
         open(os.path.join(SITE, "guides", g["slug"] + ".html"), "w").write(page(g["title"], "".join(parts), g["intro"],
             url=f"{BASE}/guides/{g['slug']}.html", image=f"{PIN_URL}{g['slug']}-h1.png"))
         idx.append(f"<li><a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a></li>")
@@ -125,13 +130,13 @@ def build_articles():
     arts = json.load(open(path))["articles"]; gmap = {g["slug"]: g for g in DATA["guides"]}
     os.makedirs(os.path.join(SITE, "articles"), exist_ok=True)
     for a in arts:
-        g = gmap[a["guide"]]; body = [f"<h1>{html.escape(a['title'])}</h1><p class='disc'>This article contains affiliate links. {DISCLOSURE}</p><p>{html.escape(a['intro'])}</p>"]
+        g = gmap[a["guide"]]; body = [f"<h1>{html.escape(a['title'])}</h1><p class='disc'>This article contains affiliate links. {DISCLOSURE}</p><p>{html.escape(a['intro'])}</p>", quick_picks(g, "In a hurry? Our top picks")]
         for sec in a["sections"]:
             body.append(f"<h2>{html.escape(sec[0])}</h2><p>{html.escape(sec[1])}</p>")
             for i in (sec[2] if len(sec) > 2 else []):
                 p = g["products"][i]
                 body.append(f"<div class='p'><strong>{html.escape(p.get('pick') or p['name'])}</strong>: {html.escape(p['why'])} "
-                            f"<a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>Check price on Amazon</a></div>")
+                            f"<a class='btn' rel='sponsored nofollow' href='{html.escape(amazon_link(p))}'>See it on Amazon &rarr;</a></div>")
         body.append(f"<p>See all our picks in <a href='{BASE}/guides/{g['slug']}.html'>{html.escape(g['title'])}</a>.</p>")
         if a.get("faq"):
             body.append("<h2>FAQ</h2>" + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(ans)}</p>" for q, ans in a["faq"]))
