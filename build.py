@@ -154,7 +154,7 @@ def build_pins():
             pins.append(dict(group=gi, title=hook[:100], img=fn, board=g["board"], desc=desc[:500], link=url, kw=g["keywords"]))
         for pi, p in enumerate(g["products"]):
             fn = f"{g['slug']}-p{pi+1}.png"; pal = PALETTES[(gi + pi + 2) % len(PALETTES)]
-            low = p['price'].split('-')[0]; head = f"The {low} Fix for {g['problem']}: {p['name'].split('(')[0].strip().title()}"
+            low = p['price'].split('-')[0]; kw0 = g['keywords'].split(',')[0].strip().title(); head = f"{kw0}: {p['name'].split('(')[0].strip().title()} for About {low}"
             make_pin(os.path.join(PIN_DIR, fn), head, [p["why"]] + [n for n in names if n != p["name"]][:2], "Budget find", pal)
             desc = f"{p['why']} One of our favourite {g['board'].lower()} finds, around {p['price']}. (Affiliate link)"
             pins.append(dict(group=gi, title=head[:100], img=fn, board=g["board"], desc=desc[:500], link=f"{url}#item{pi+1}", kw=g["keywords"]))
