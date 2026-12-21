@@ -1,5 +1,5 @@
 {
- "note": "Keyword-first test pins (18 Dec checkpoint missed: 25/100 impressions). Daily review schedules each via Metricool once its image is on main. Times MYT = US evening. All 5 scheduled 18 Dec (Jx asked to switch at once). Metricool free quota used in Dec: 5 of 20.",
+ "note": "Keyword-first test pins (18 Dec checkpoint missed: 25/100 impressions). Daily review schedules each via Metricool once its image is on main. Times MYT = US evening. All 5 scheduled 18 Dec (Jx asked to switch at once). Metricool free quota used in Dec: 5 of 20. Seasonal h6/h7 scheduled 22 Dec. Dec Metricool quota: 7 of 20.",
  "pins": [
   {
    "img": "small-closet-organization-h6.png",
@@ -74,9 +74,10 @@
    "board": "Small Apartment Storage Ideas",
    "link": "https://jovix212.github.io/tidynestfinds/articles/how-to-store-christmas-decorations-in-a-small-apartment.html",
    "desc": "How to store Christmas decorations in a small apartment with no attic or garage: under-bed storage bags, vacuum bags for tree skirts and stockings, collapsible cubes for ornaments and an over-the-door organizer for lights. #christmasstorage #smallapartment (Affiliate links)",
-   "when": "2026-12-23 20:00",
-   "status": "waiting_for_image",
-   "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/under-bed-storage-h6.png"
+   "when": "2026-12-23 21:30",
+   "status": "scheduled",
+   "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/under-bed-storage-h6.png",
+   "metricool_id": 479546786
   },
   {
    "img": "under-bed-storage-h7.png",
@@ -87,8 +88,9 @@
    "link": "https://jovix212.github.io/tidynestfinds/articles/how-to-store-christmas-decorations-in-a-small-apartment.html",
    "desc": "Holiday decoration storage ideas for small spaces: pack lights on cardboard, vacuum-seal fabric decor, hide bins under the bed and hang wreaths on the closet door. Easy post-Christmas organizing for renters. #holidaystorage #organization (Affiliate links)",
    "when": "2026-12-26 08:00",
-   "status": "waiting_for_image",
-   "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/under-bed-storage-h7.png"
+   "status": "scheduled",
+   "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/under-bed-storage-h7.png",
+   "metricool_id": 479546817
   }
  ]
 }
