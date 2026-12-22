@@ -1,5 +1,5 @@
 {
- "note": "Batch 3 (21 Dec pivot): single-product pins, 8/day from 23 Dec, half link straight to Amazon (A/B test).",
+ "note": "Batch 3 (21 Dec pivot): single-product pins, 8/day from 23 Dec, half link straight to Amazon (A/B test). PAUSED 22 Dec: CSV not to be uploaded (Jx runs a separate 12-image test in another chat).",
  "pins": [
   {
    "img": "small-bathroom-storage-p6.png",
@@ -21,7 +21,7 @@
    "link": "https://www.amazon.com/dp/B0B6J6SF3T?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p6.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T12:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -45,7 +45,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p7.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T19:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -69,7 +69,7 @@
    "link": "https://www.amazon.com/dp/B0BZNPDHR9?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p8.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T12:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -93,7 +93,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p9.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T19:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -117,7 +117,7 @@
    "link": "https://www.amazon.com/dp/B07QL7GGNF?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p10.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T12:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -141,7 +141,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item5",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p11.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T19:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -165,7 +165,7 @@
    "link": "https://www.amazon.com/dp/B07J5FQTGZ?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p12.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T12:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -189,7 +189,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item1",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p13.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T19:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -213,7 +213,7 @@
    "link": "https://www.amazon.com/dp/B0BZNPDHR9?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p14.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T12:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -237,7 +237,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p15.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T17:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -261,7 +261,7 @@
    "link": "https://www.amazon.com/dp/B07QL7GGNF?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p16.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-27T01:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -285,7 +285,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-bathroom-storage.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-bathroom-storage-p17.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-27T02:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -309,7 +309,7 @@
    "link": "https://www.amazon.com/dp/B00FXNAAW2?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p6.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T13:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -333,7 +333,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-closet-organization.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p7.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T23:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -357,7 +357,7 @@
    "link": "https://www.amazon.com/dp/B0819K32QK?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p8.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T13:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -381,7 +381,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-closet-organization.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p9.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T23:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -405,7 +405,7 @@
    "link": "https://www.amazon.com/dp/B07T2G6LV3?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p10.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T13:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -429,7 +429,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-closet-organization.html#item1",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p11.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T23:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -453,7 +453,7 @@
    "link": "https://www.amazon.com/dp/B08CS8DQ8P?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p12.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T13:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -477,7 +477,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-closet-organization.html#item3",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p13.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T23:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -501,7 +501,7 @@
    "link": "https://www.amazon.com/dp/B09VC2TWQ8?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p14.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T13:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -525,7 +525,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/small-closet-organization.html#item5",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/small-closet-organization-p15.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T19:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -549,7 +549,7 @@
    "link": "https://www.amazon.com/dp/B07TZPF6PM?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p6.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T15:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -573,7 +573,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/fridge-organization.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p7.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T01:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -597,7 +597,7 @@
    "link": "https://www.amazon.com/dp/B0C6GV88QZ?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p8.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T15:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -621,7 +621,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/fridge-organization.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p9.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T01:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -645,7 +645,7 @@
    "link": "https://www.amazon.com/dp/B0CHMPKL21?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p10.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T15:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -669,7 +669,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/fridge-organization.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p11.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T01:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -693,7 +693,7 @@
    "link": "https://www.amazon.com/dp/B07TZPF6PM?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p12.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T15:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -717,7 +717,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/fridge-organization.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p13.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T01:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -741,7 +741,7 @@
    "link": "https://www.amazon.com/dp/B0CHMPKL21?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p14.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T15:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -765,7 +765,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/fridge-organization.html#item3",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/fridge-organization-p15.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T23:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -789,7 +789,7 @@
    "link": "https://www.amazon.com/dp/B0FD3GQYLL?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p6.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-22T17:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -813,7 +813,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/kitchen-cabinet-organization.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p7.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T02:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -837,7 +837,7 @@
    "link": "https://www.amazon.com/dp/B08NY9RYDG?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p8.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-23T17:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -861,7 +861,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/kitchen-cabinet-organization.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p9.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T02:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -885,7 +885,7 @@
    "link": "https://www.amazon.com/dp/B08NDJNDNY?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p10.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-24T17:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -909,7 +909,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/kitchen-cabinet-organization.html#item4",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p11.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T02:30:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -933,7 +933,7 @@
    "link": "https://www.amazon.com/dp/B0FD3GQYLL?tag=tidynest2000-20",
    "link_type": "amazon",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p12.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-25T17:00:00",
    "csv": "pins_batch3_products.csv"
   },
@@ -957,7 +957,7 @@
    "link": "https://jovix212.github.io/tidynestfinds/guides/kitchen-cabinet-organization.html#item2",
    "link_type": "site",
    "image_url": "https://jovix212.github.io/tidynestfinds/pins/canva2/kitchen-cabinet-organization-p13.png",
-   "status": "scheduled",
+   "status": "paused_not_uploaded",
    "publish_utc": "2026-12-26T02:30:00",
    "csv": "pins_batch3_products.csv"
   }
